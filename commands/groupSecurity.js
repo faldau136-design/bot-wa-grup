@@ -1,7 +1,7 @@
 const { requireGroupAdmin } = require("./groupAdmin");
 const { updateGroup } = require("../lib/store");
 
-async function toggle(key, label) {
+ function toggle(key, label) {
   return async (sock, msg, from, sender, args) => {
     if (!(await requireGroupAdmin(sock, msg, from, sender))) return;
     const state = args[0] === "on";
