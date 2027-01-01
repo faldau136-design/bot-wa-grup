@@ -59,4 +59,13 @@ module.exports = {
       { quoted: msg }
     );
   },
+};module.exports.menu = async (sock, msg, from) => {
+  const m = Math.floor(process.uptime() / 60);
+  const blok = (j, s) => `╭─〔 ${j} 〕\n` + s.split(",").map((c) => `│ ${config.prefix}${c}`).join("\n") + "\n╰──────────\n";
+    const isi = blok("GENERAL", "menu,ping,owner")
+    + blok("GROUP ADMIN", "tagall,hidetag <teks>,kick @user,promote @user,demote @user,setwelcome <teks>,setgoodbye <teks>,welcome on/off,goodbye on/off")
+    + blok("GROUP SECURITY", "antilink on/off,antispam on/off,antibotcall on/off")
+    + blok("STICKER", "sticker (reply/kirim gambar)");
+    const atas = `╭─〔 fall 〕\n│ Pengguna : ${msg.pushName || "Kak"}\n│ Aktif : ${m} menit\n│ Total Perintah : ${isi.split("│").length - 1}\n╰──────────\n`;
+  await sock.sendMessage(from, { text: atas + isi + "/by fall/" }, { quoted: msg });
 };
